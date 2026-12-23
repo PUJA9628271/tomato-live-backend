@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tomato_live}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+eval:
+  hooks:
+    enabled: ${EVAL_HOOKS_ENABLED:false}
+
+webhook:
+  payment-secret: ${WEBHOOK_SECRET:whsec_aiopen_r2_test}
